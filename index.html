@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareSetu Health</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: premium launch site; few words per screen, big type, every card is a door
+   IDEA a setu (bridge): a home page of doors, each opening into one part of the service
+   PICTURE a bento of coloured cards with illustrations; each card grows into its own page header
+   COLOUR night #06100c, white, marigold #f6a723, jade #1fb47e, cobalt #2b4fd8, coral #ff6b4a, mist #e6efe9
+   TYPE Plus Jakarta Sans 800 + Inter
+   LAYOUT laptop: hero then 7/5, 4/4/4, 12 bento; inner pages: coloured header with art, then sections; phone: single column */
+:root{color-scheme:dark;--bg:#06100c;--bg2:#0c1b15;--ink:#f3f7f5;--soft:#95aa9f;--line:#1c342a;--card:#0f2119;--gold:#f6a723;--jade:#1fb47e;--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.035em;line-height:1;margin:0}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,110px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1a1200;font-weight:700;padding:15px 26px;border-radius:999px;border:0;font-size:16px;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(246,167,35,.6)}
+.btn.dark{background:#06100c;color:#fff}
+.arw{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+a:hover>.arw,button:hover>.arw{transform:translateX(4px)}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding-block:14px;background:rgba(6,16,12,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.05);view-transition-name:topbar}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:31}
+.top .wrap{display:flex;align-items:center;gap:26px}
+.logo{font:800 21px "Plus Jakarta Sans",sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto;letter-spacing:-.02em}
+.logo svg{width:32px;height:32px}
+.top a.l{color:var(--soft);font-size:15px;font-weight:500;transition:color .2s}
+.top a.l:hover,.top a.l.cur{color:#fff}
+.top .btn{padding:10px 18px;font-size:14px}
+
+/* home hero */
+.hero{padding-top:clamp(56px,9vw,130px);padding-bottom:clamp(40px,5vw,72px);position:relative}
+.hero h1{font-size:clamp(54px,10vw,160px);max-width:10.5ch}
+.hero h1 .w{display:inline-block;animation:rise .9s var(--ease) both}
+.hero h1 .w:nth-child(2){animation-delay:.06s}.hero h1 .w:nth-child(3){animation-delay:.12s}.hero h1 .w:nth-child(4){animation-delay:.18s}.hero h1 .w:nth-child(5){animation-delay:.24s}
+.hero h1 em{font-style:normal;color:var(--gold)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.hfoot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;margin-top:clamp(28px,4vw,52px);animation:rise .9s .3s var(--ease) both}
+.hfoot p{font-size:clamp(18px,1.6vw,22px);color:var(--soft);max-width:42ch;margin:0}
+.hfoot .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ghost{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:999px;border:1px solid var(--line);font-weight:600}
+.ghost:hover{border-color:var(--soft)}
+
+/* bento */
+.bh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.bh h2{font-size:clamp(32px,4vw,56px)}
+.bh p{color:var(--soft);margin:0}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.door{position:relative;display:block;border-radius:30px;overflow:hidden;min-height:400px;background:var(--c);color:var(--f);isolation:isolate;transition:transform .5s var(--ease)}
+.door:hover{transform:translateY(-4px)}
+.door .art{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--ease);z-index:-1}
+.door:hover .art{transform:scale(1.04)}
+.door .txt{position:absolute;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:end;gap:16px}
+.door h3{font-size:clamp(28px,2.8vw,42px);margin-bottom:8px}
+.door p{margin:0;opacity:.78;font-size:15px;max-width:30ch}
+.door .go{width:52px;height:52px;border-radius:50%;background:var(--f);color:var(--c);display:grid;place-items:center;flex:none;transition:transform .4s var(--ease)}
+.door:hover .go{transform:rotate(-45deg)}
+.door .go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d-how{grid-column:span 7;min-height:480px}.d-patients{grid-column:span 5;min-height:480px}
+.d-doctors,.d-medicines,.d-safety{grid-column:span 4}
+.d-vision{grid-column:span 12;min-height:300px}
+
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rule div{padding:32px 28px 32px 0}
+.rule div+div{padding-left:28px;border-left:1px solid var(--line)}
+.rule b{display:block;font:800 clamp(24px,2.6vw,36px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+.rule b span{color:var(--gold)}
+.rule p{color:var(--soft);margin:0;font-size:15px}
+
+.join h2{font-size:clamp(48px,8.5vw,136px);max-width:12ch;margin-bottom:34px}
+.join h2 em{font-style:normal;color:var(--gold)}
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:620px}
+form input{flex:1 1 260px;font:17px Inter,sans-serif;padding:16px 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#fff}
+form input:focus{outline:none;border-color:var(--gold)}
+.msg{margin-top:16px;color:var(--jade);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-block:28px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* inner pages */
+.page[hidden]{display:none}
+.ph{background:var(--c);color:var(--f);position:relative;overflow:hidden;min-height:min(78svh,720px);display:flex;flex-direction:column}
+.ph .art{position:absolute;inset:0;width:100%;height:100%}
+.ph .pin{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-block:28px clamp(40px,5vw,72px)}
+.back{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;background:color-mix(in srgb,var(--f) 12%,transparent);padding:10px 16px 10px 12px;border-radius:999px;align-self:flex-start;backdrop-filter:blur(8px)}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ph h1{font-size:clamp(52px,8.6vw,136px);max-width:9ch;margin-bottom:18px}
+.ph .lede{font-size:clamp(18px,1.7vw,23px);max-width:34ch;margin:0;opacity:.85}
+.ph .ptext{animation:rise .8s .25s var(--ease) both;max-width:640px}
+.sec h2{font-size:clamp(34px,4.6vw,64px);max-width:15ch;margin-bottom:16px}
+.sec .sub{color:var(--soft);font-size:18px;max-width:52ch;margin-bottom:clamp(28px,4vw,48px)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:20px;border-radius:30px;padding:clamp(28px,4vw,48px);background:var(--c);color:var(--f);transition:transform .5s var(--ease)}
+.next:hover{transform:translateY(-4px)}
+.next small{display:block;font-size:15px;opacity:.75;margin-bottom:6px;font-weight:600}
+.next b{font:800 clamp(32px,4.6vw,64px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.035em}
+.next .go{width:64px;height:64px;border-radius:50%;background:var(--f);color:var(--c);display:grid;place-items:center;flex:none}
+.next .go svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+
+/* panels (how) */
+.panels{display:flex;gap:12px;height:600px}
+.pn{flex:1;background:var(--card);border-radius:28px;overflow:hidden;position:relative;cursor:pointer;transition:flex .7s var(--ease),background .4s}
+.pn:hover{background:#143026}
+.pn.on{flex:5.2;cursor:default;background:#143026}
+.pn .num{position:absolute;top:26px;left:26px;font:800 18px "Plus Jakarta Sans",sans-serif;color:var(--gold)}
+.pn .vt{position:absolute;left:26px;bottom:28px;writing-mode:vertical-rl;transform:rotate(180deg);font:800 30px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;white-space:nowrap;transition:opacity .3s}
+.pn.on .vt,.pn.on .plus{opacity:0}
+.pn .plus{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:opacity .3s}
+.pn .in{position:absolute;inset:0;padding:72px clamp(24px,3vw,44px) clamp(24px,3vw,44px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s;pointer-events:none;min-width:640px}
+.pn.on .in{opacity:1;transform:none;transition-delay:.35s;pointer-events:auto}
+.in h3{font-size:clamp(32px,3.4vw,52px);margin-bottom:14px}
+.in p{color:var(--soft);font-size:17px;max-width:32ch}
+
+/* mock UI */
+.mock{background:#f4f8f6;color:#0c1d17;border-radius:22px;padding:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);font-size:14px}
+.mock h4{font:700 17px "Plus Jakarta Sans",sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+.dr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.dr svg{width:44px;height:44px;border-radius:50%}
+.dr b{display:block;font-size:14px}.dr small{color:#5b6e66;font-size:12.5px}
+.slot{background:#0e8a60;color:#fff;font-weight:700;font-size:12.5px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.vid{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/3;background:linear-gradient(170deg,#2c5a4a,#173a2e 60%,#0f2a21)}
+.vid svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4}
+.cap em{display:block;font-style:normal;color:#b7d6c9;font-size:12px}
+.live{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:4px 10px;border-radius:20px}
+.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff5a4f;margin-right:6px}
+.ck{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.ck svg{width:20px;height:20px;flex:none}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;background:#06100c;color:#fff;border-radius:14px;padding:16px;margin-top:12px}
+.swap small{display:block;color:#95aa9f;font-size:12px}.swap b{font:700 16px "Plus Jakarta Sans",sans-serif}
+.swap .r{text-align:right}
+.tl div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding-bottom:16px;position:relative}
+.tl div::before{content:"";position:absolute;left:9px;top:18px;bottom:0;width:2px;background:#0e8a60}
+.tl div:last-child::before{display:none}
+.tl i{width:20px;height:20px;border-radius:50%;background:#0e8a60}
+.tl i.p{background:#fff;border:3px solid #0e8a60}
+.tl small{display:block;color:#5b6e66;font-size:12.5px}
+
+/* patients */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{background:var(--card);border-radius:26px;padding:28px;border:1px solid var(--line)}
+.pc .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:22px}
+.pc .ic svg{width:28px;height:28px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc h3{font-size:24px;margin-bottom:10px}
+.pc p{color:var(--soft);margin:0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.ticks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;font-size:17px}
+.ticks svg{width:28px;height:28px}
+.phone{width:min(300px,100%);margin:0 auto;background:#0b0f0e;border-radius:46px;padding:12px;box-shadow:0 0 0 2px #24332d,0 50px 90px -30px rgba(0,0,0,.8)}
+.phone .scr{border-radius:36px;overflow:hidden;background:#13241d}
+.phone .vid{aspect-ratio:9/15;border-radius:0}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column}
+.plan.hot{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.plan .amt{font:800 52px "Plus Jakarta Sans",sans-serif;margin:12px 0 4px;letter-spacing:-.04em}
+.plan .amt small{font-size:15px;font-weight:500;opacity:.7;letter-spacing:0}
+.plan ul{padding-left:18px;margin:12px 0 0;opacity:.8}
+.plan li{margin-bottom:8px}
+.note{color:var(--soft);font-size:14px;margin-top:18px}
+
+/* doctors */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+.chip:hover{border-color:var(--soft)}
+.chip.on{background:#fff;color:#06100c;border-color:#fff}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;animation:fade .5s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.doc svg{width:100%;aspect-ratio:4/3;display:block}
+.doc div{padding:20px 22px 22px}
+.doc b{font:700 20px "Plus Jakarta Sans",sans-serif;display:block;letter-spacing:-.02em}
+.doc small{color:var(--soft);display:block;margin:4px 0 12px}
+.doc .lg{display:flex;flex-wrap:wrap;gap:6px}
+.doc .lg span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#183429;font-weight:600}
+.vet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:v}
+.vet div{padding:26px 24px 0 0;border-top:2px solid var(--line);position:relative}
+.vet div::before{counter-increment:v;content:counter(v);position:absolute;top:-17px;left:0;width:32px;height:32px;border-radius:50%;background:var(--jade);color:#03251a;font:800 15px/32px "Plus Jakarta Sans",sans-serif;text-align:center}
+.vet h3{font-size:20px;margin:8px 0}
+.vet p{color:var(--soft);font-size:15px}
+
+/* medicines */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.tool input{width:100%;font:18px Inter,sans-serif;padding:18px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:#fff;margin-bottom:14px}
+.tool input:focus{outline:none;border-color:var(--jade)}
+.mres{background:#1fb47e;color:#03251a;border-radius:30px;overflow:hidden}
+.mres .a{padding:30px}
+.mres small{display:block;font-size:14px;font-weight:600;opacity:.7;margin-bottom:4px}
+.mres b{font:800 clamp(28px,3.4vw,46px)/1.05 "Plus Jakarta Sans",sans-serif;display:block;letter-spacing:-.03em}
+.mres .ar{margin:16px 0;width:44px;height:44px;border-radius:50%;background:#03251a;color:var(--gold);display:grid;place-items:center}
+.mres .z{background:#03251a;color:#e6f2ec;padding:22px 30px;display:grid;gap:12px}
+.mres .z div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;font-size:15px}
+.mres .z span{color:#8fbfa9}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.s1{background:#c9f2df;color:#064d33}.s2{background:#dde7ff;color:#1f3f8f}.s3{background:#ffe9c2;color:#6b4100}.s4{background:#ffd9d3;color:#8f1f12}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.legend div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.legend p{color:var(--soft);font-size:15px;margin:12px 0 0}
+
+/* safety */
+.quote{font:800 clamp(34px,5vw,72px)/1.05 "Plus Jakarta Sans",sans-serif;letter-spacing:-.035em;max-width:18ch}
+.quote span{color:var(--gold)}
+.regs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.reg{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;min-height:240px}
+.reg b{font:800 44px "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:#8fa9ff}
+.reg h3{font-size:19px;margin:auto 0 8px;padding-top:24px}
+.reg p{color:var(--soft);font-size:15px;margin:0}
+
+/* vision */
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.story p{font-size:clamp(19px,1.7vw,23px);line-height:1.55;color:#cfdcd5}
+.bigs{font:800 clamp(90px,13vw,200px)/.9 "Plus Jakarta Sans",sans-serif;letter-spacing:-.06em;color:#ff6b4a}
+.src{color:var(--soft);font-size:14px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ph4{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px}
+.ph4.now{background:#ff6b4a;color:#2a0d05;border-color:#ff6b4a}
+.ph4 small{font-weight:700;font-size:14px;opacity:.75}
+.ph4 h3{font-size:24px;margin:10px 0}
+.ph4 p{margin:0;opacity:.8;font-size:15px}
+
+.docart span{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 20px 40px -18px rgba(0,0,0,.35)}
+.docart span svg{width:100%;height:100%;display:block}
+.docart::before{content:"";position:absolute;left:50%;top:-10%;width:80%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#d4e3da}
+.docart.big span{width:auto;height:calc(var(--s) * 1.5)}
+.docart.big{left:auto;width:min(60%,720px)}
+/* transitions */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+::view-transition-group(door){animation-duration:.65s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+::view-transition-old(door),::view-transition-new(door){height:100%;object-fit:cover}
+.fadein{animation:fade .45s var(--ease) both}
+
+@media(max-width:1000px){.d-how,.d-patients{grid-column:span 12;min-height:420px}.d-doctors,.d-medicines,.d-safety{grid-column:span 6}.d-safety{grid-column:span 12}.docs,.three,.price{grid-template-columns:repeat(2,minmax(0,1fr))}.regs,.legend,.road,.vet{grid-template-columns:repeat(2,minmax(0,1fr))}.vet{gap:34px 0}.tool,.duo,.story{grid-template-columns:minmax(0,1fr)}.panels{flex-direction:column;height:auto}.pn{flex:none;height:84px;transition:height .6s var(--ease),background .4s}.pn.on{height:740px}.pn .vt{writing-mode:horizontal-tb;transform:none;top:24px;bottom:auto;left:64px;font-size:24px}.pn .num{top:30px}.pn .in{grid-template-columns:minmax(0,1fr);min-width:0;align-content:start;padding-top:80px}}
+@media(max-width:700px){.top a.l{display:none}.hfoot{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:minmax(0,1fr)}.door,.d-how,.d-patients,.d-doctors,.d-medicines,.d-safety,.d-vision{grid-column:auto;min-height:360px}.rule{grid-template-columns:minmax(0,1fr)}.rule div,.rule div+div{padding:22px 0;border-left:0}.rule div+div{border-top:1px solid var(--line)}.docs,.three,.price,.regs,.legend,.road{grid-template-columns:minmax(0,1fr)}.vet{grid-template-columns:minmax(0,1fr)}.pn.on{height:700px}.d-vision .txt{top:26px;bottom:auto;align-items:start}.mres .z div{grid-template-columns:minmax(0,1fr);gap:2px}.ph{min-height:560px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="drA" viewBox="0 0 200 200"><rect width="200" height="200" fill="#2f6b56"/><circle cx="100" cy="230" r="95" fill="#f4f7f6"/><path d="M60 150l40 50 40-50" fill="#2b4c7e"/><path d="M78 150c0 30 4 46 22 50" stroke="#36454f" stroke-width="5" fill="none"/><rect x="86" y="112" width="28" height="34" rx="8" fill="#b97a50"/><ellipse cx="100" cy="90" rx="34" ry="40" fill="#c98b5f"/><path d="M64 86c0-30 18-44 38-44s36 14 36 42c-8-14-26-20-40-18-14 2-26 8-34 20z" fill="#1e1a18"/><circle cx="88" cy="92" r="3.5" fill="#1e1a18"/><circle cx="112" cy="92" r="3.5" fill="#1e1a18"/><path d="M90 110c6 5 14 5 20 0" stroke="#7a3f2a" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="drB" viewBox="0 0 200 200"><rect width="200" height="200" fill="#6a4c8c"/><circle cx="100" cy="230" r="95" fill="#f4f7f6"/><rect x="86" y="112" width="28" height="34" rx="8" fill="#a8693f"/><path d="M58 96c0-34 20-52 42-52s42 18 42 52v60H58z" fill="#24160f"/><ellipse cx="100" cy="92" rx="32" ry="38" fill="#b8784b"/><path d="M68 84c8-22 22-30 34-30s26 8 30 30c-10-10-24-14-34-14s-22 4-30 14z" fill="#24160f"/><circle cx="89" cy="94" r="3.5" fill="#24160f"/><circle cx="111" cy="94" r="3.5" fill="#24160f"/><circle cx="100" cy="80" r="2.5" fill="#c0392b"/><path d="M91 110c5 4 13 4 18 0" stroke="#6d321f" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="drC" viewBox="0 0 200 200"><rect width="200" height="200" fill="#b0623a"/><circle cx="100" cy="230" r="95" fill="#f4f7f6"/><rect x="86" y="112" width="28" height="34" rx="8" fill="#9c6239"/><ellipse cx="100" cy="90" rx="34" ry="40" fill="#ad6f45"/><path d="M66 84c0-26 16-40 34-40s34 14 34 40c-6-10-20-16-34-16s-28 6-34 16z" fill="#d7d2cc"/><path d="M76 108c6 18 42 18 48 0v14c-6 16-42 16-48 0z" fill="#d7d2cc"/><circle cx="88" cy="92" r="3.5" fill="#1e1a18"/><circle cx="112" cy="92" r="3.5" fill="#1e1a18"/><rect x="78" y="86" width="20" height="13" rx="5" fill="none" stroke="#1e1a18" stroke-width="2"/><rect x="102" y="86" width="20" height="13" rx="5" fill="none" stroke="#1e1a18" stroke-width="2"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1fb47e"/><path d="M7 12l3.5 3.5L17 9" stroke="#03251a" stroke-width="2.5" fill="none"/></symbol>
+
+ <symbol id="a-how" viewBox="0 0 800 500"><circle cx="640" cy="120" r="260" fill="#174536"/><circle cx="640" cy="120" r="170" fill="#1c5341"/><path d="M120 330 Q 420 -40 720 200" stroke="#f6a723" stroke-width="4" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M120 330 Q 300 110 470 100" stroke="#f6a723" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="120" cy="330" r="14" fill="#f6a723"/><circle cx="300" cy="160" r="10" fill="#fff"/><circle cx="470" cy="100" r="18" fill="#fff" stroke="#f6a723" stroke-width="6"/><circle cx="620" cy="120" r="10" fill="#fff" opacity=".5"/><circle cx="720" cy="200" r="14" fill="#f6a723" opacity=".6"/></symbol>
+ <symbol id="a-patients" viewBox="0 0 500 500"><circle cx="330" cy="200" r="230" fill="#ffbf4d"/><g transform="translate(285 40) rotate(8) scale(.82)"><rect width="190" height="370" rx="34" fill="#0b0f0e"/><rect x="9" y="9" width="172" height="352" rx="27" fill="#2c5a4a"/><svg x="9" y="9" width="172" height="352" viewBox="0 0 172 352" preserveAspectRatio="xMidYMax slice"><use href="#drA" x="-40" y="110" width="252" height="252"/></svg><rect x="60" y="18" width="70" height="18" rx="9" fill="#0b0f0e"/><rect x="22" y="290" width="146" height="50" rx="12" fill="#000" opacity=".55"/><rect x="34" y="304" width="110" height="7" rx="3" fill="#fff"/><rect x="34" y="320" width="76" height="6" rx="3" fill="#b7d6c9"/></g></symbol>
+ <symbol id="a-medicines" viewBox="0 0 500 500"><circle cx="380" cy="80" r="160" fill="#36c992"/><g transform="translate(260 170) rotate(-30)"><rect x="-170" y="-54" width="340" height="108" rx="54" fill="#03251a"/><path d="M0 -54h116a54 54 0 0 1 0 108H0z" fill="#f6a723"/><rect x="-140" y="-34" width="90" height="14" rx="7" fill="#fff" opacity=".15"/></g><circle cx="110" cy="70" r="22" fill="#fff" opacity=".9"/><circle cx="80" cy="270" r="14" fill="#03251a" opacity=".5"/></symbol>
+ <symbol id="a-safety" viewBox="0 0 500 500"><circle cx="360" cy="150" r="210" fill="#3a5df0"/><path d="M330 30l130 50v100c0 100-60 160-130 190-70-30-130-90-130-190V80z" fill="#5677ff"/><path d="M270 190l45 45 90-95" stroke="#fff" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="a-vision" viewBox="0 0 1200 300"><circle cx="980" cy="300" r="240" fill="#ff8a6e"/><circle cx="980" cy="300" r="150" fill="#ffab94"/><path d="M560 300 Q 760 60 960 300" stroke="#2a0d05" stroke-width="10" fill="none"/><path d="M800 300 Q 1000 60 1200 300" stroke="#2a0d05" stroke-width="10" fill="none"/><path d="M560 200H1200" stroke="#2a0d05" stroke-width="8"/><g stroke="#2a0d05" stroke-width="4"><path d="M640 200v100M720 160v140M800 200v100M880 160v140M960 200v100M1040 160v140M1120 200v100"/></g></symbol>
+</defs></svg>
+
+<header class="top g">
+ <div class="wrap">
+  <a class="logo" href="#/" aria-label="CareSetu home"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#f6a723"/><path d="M5 24c4-10 20-10 24 0" stroke="#06100c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 24v-4.5M17 24v-6.5M24 24v-4.5" stroke="#06100c" stroke-width="2.6" stroke-linecap="round"/></svg>CareSetu</a>
+  <a class="l" href="#/how" data-n="how">How it works</a>
+  <a class="l" href="#/doctors" data-n="doctors">Doctors</a>
+  <a class="l" href="#/medicines" data-n="medicines">Medicines</a>
+  <a class="btn" href="#/join">Join waitlist</a>
+ </div>
+</header>
+
+<main id="app">
+
+<section class="page" data-page="home">
+ <div class="hero g"><div class="wrap">
+  <h1><span class="w">Healthcare</span> <span class="w">that</span> <span class="w">speaks</span> <span class="w"><em>your</em></span> <span class="w"><em>language.</em></span></h1>
+  <div class="hfoot"><p>Consult trusted doctors in India. Get your medicines safely in the UK. One app, one journey.</p>
+   <div class="ctas"><a class="btn" href="#/how">See how it works <svg class="arw" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+ </div></div>
+ <div class="g" style="padding-bottom:clamp(56px,7vw,110px)"><div class="wrap">
+  <div class="bh"><h2>Step inside.</h2><p>Every card opens a new room.</p></div>
+  <div class="bento" id="bento"></div>
+ </div></div>
+ <div class="g"><div class="wrap rule">
+  <div><b>Indian doctors <span>advise.</span></b><p>Consultations in your language, with people who understand your life.</p></div>
+  <div><b>UK prescribers <span>decide.</span></b><p>Every plan is checked and prescribed by a UK-registered professional.</p></div>
+  <div><b>UK pharmacies <span>deliver.</span></b><p>Licensed medicines, dispensed and tracked to your door.</p></div>
+ </div></div>
+ <div class="band g join" id="joinbox"><div class="wrap">
+  <h2>Be first across the <em>bridge.</em></h2>
+  <form class="wl"><input type="email" required placeholder="Your email" aria-label="Email" autocomplete="email"><button class="btn" type="submit">Join waitlist</button></form>
+  <div class="msg" hidden></div>
+ </div></div>
+</section>
+
+<section class="page" data-page="how" hidden>
+ <div class="band g sec"><div class="wrap">
+  <h2>Four steps. One bridge.</h2><p class="sub">Tap a panel to open it.</p>
+  <div class="panels">
+   <div class="pn on" tabindex="0" role="button" aria-expanded="true"><span class="num">01</span><span class="vt">Find</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5"><path d="M12 4v16M4 12h16"/></svg></span>
+    <div class="in"><div><h3>Find a doctor who gets you.</h3><p>Filter by language and speciality. Most appointments within a day.</p></div>
+     <div class="mock"><h4>Available today · Hindi</h4>
+      <div class="dr"><svg viewBox="0 0 200 200"><use href="#drA"/></svg><div><b>Dr A. Kulkarni</b><small>General physician · Hindi, Marathi</small></div><span class="slot">14:30</span></div>
+      <div class="dr"><svg viewBox="0 0 200 200"><use href="#drB"/></svg><div><b>Dr P. Mehta</b><small>Diabetes care · Gujarati, Hindi</small></div><span class="slot">15:45</span></div>
+      <div class="dr"><svg viewBox="0 0 200 200"><use href="#drC"/></svg><div><b>Dr R. Iyer</b><small>Cardiology · Tamil, English</small></div><span class="slot">16:00</span></div></div></div></div>
+   <div class="pn" tabindex="0" role="button" aria-expanded="false"><span class="num">02</span><span class="vt">Consult</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5"><path d="M12 4v16M4 12h16"/></svg></span>
+    <div class="in"><div><h3>Talk the way you think.</h3><p>Video consultations with live captions in two languages.</p></div>
+     <div class="mock" style="padding:12px"><div class="vid"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMax slice"><use href="#drA" x="20" y="-5" width="160" height="160"/></svg><span class="live"><i></i>12:48</span><div class="cap">"Aapko yeh dard kab se ho raha hai?"<em>How long have you had this pain?</em></div></div></div></div></div>
+   <div class="pn" tabindex="0" role="button" aria-expanded="false"><span class="num">03</span><span class="vt">Review</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5"><path d="M12 4v16M4 12h16"/></svg></span>
+    <div class="in"><div><h3>Checked in the UK.</h3><p>A UK-registered prescriber reviews every plan and writes a valid UK prescription.</p></div>
+     <div class="mock"><h4>Prescriber review</h4><div class="ck"><svg><use href="#ok"/></svg>History and allergies checked</div><div class="ck"><svg><use href="#ok"/></svg>Drug interactions clear</div>
+      <div class="swap"><div><small>India</small><b>Telma 40</b></div><svg width="40" height="20" viewBox="0 0 40 20"><path d="M4 10h30M26 3l8 7-8 7" stroke="#f6a723" stroke-width="2.5" fill="none"/></svg><div class="r"><small>UK</small><b>Telmisartan 40 mg</b></div></div></div></div></div>
+   <div class="pn" tabindex="0" role="button" aria-expanded="false"><span class="num">04</span><span class="vt">Deliver</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5"><path d="M12 4v16M4 12h16"/></svg></span>
+    <div class="in"><div><h3>At your door tomorrow.</h3><p>Dispensed by a registered UK pharmacy, tracked all the way.</p></div>
+     <div class="mock"><h4>Order CS-20418</h4><div class="tl"><div><i></i><span>Prescription received<small>Today, 10:12</small></span></div><div><i></i><span>Dispensed by pharmacist<small>Today, 14:40</small></span></div><div><i class="p"></i><span>Out for delivery<small>Tomorrow, 9am to 1pm</small></span></div></div></div></div></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="page" data-page="patients" hidden>
+ <div class="band g sec"><div class="wrap">
+  <h2>Made for life between two homes.</h2><p class="sub">Whoever you are, CareSetu fits around the way you already live.</p>
+  <div class="three">
+   <div class="pc"><div class="ic" style="background:#3a2c0a"><svg viewBox="0 0 24 24" stroke="#f6a723"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></div><h3>New to the UK</h3><p>Not registered with a GP yet? Get advice while you settle in, from someone who understands your background.</p></div>
+   <div class="pc"><div class="ic" style="background:#0d3626"><svg viewBox="0 0 24 24" stroke="#1fb47e"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Living with a condition</h3><p>Diabetes, blood pressure or thyroid care, continued without long waits for a repeat prescription.</p></div>
+   <div class="pc"><div class="ic" style="background:#1a2556"><svg viewBox="0 0 24 24" stroke="#8fa9ff"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></div><h3>Caring for family</h3><p>Book for parents visiting from India and keep one shared record for everyone.</p></div>
+  </div>
+ </div></div>
+ <div class="band g sec" style="background:var(--bg2)"><div class="wrap duo">
+  <div><h2>Everything in one app.</h2><p class="sub">Book, consult, get prescribed and track delivery, without switching between services.</p>
+   <ul class="ticks"><li><svg><use href="#ok"/></svg>Appointments in Hindi, Gujarati, Punjabi, Tamil and more</li><li><svg><use href="#ok"/></svg>Notes written in English and your language</li><li><svg><use href="#ok"/></svg>Upload old Indian prescriptions and reports</li><li><svg><use href="#ok"/></svg>Share summaries with your NHS GP, if you choose</li></ul></div>
+  <div class="phone"><div class="scr"><div class="vid"><svg viewBox="0 0 180 300" preserveAspectRatio="xMidYMax slice"><use href="#drB" x="-30" y="60" width="240" height="240"/></svg><span class="live" style="top:20px"><i></i>08:21</span><div class="cap">"Kem cho? Tamari sugar ketli chhe?"<em>How are you? What's your sugar reading?</em></div></div></div></div>
+ </div></div>
+ <div class="band g sec"><div class="wrap">
+  <h2>Simple pricing.</h2><p class="sub">Sample prices for planning. Medicines are charged at pharmacy prices.</p>
+  <div class="price">
+   <div class="plan"><h3>Single consult</h3><div class="amt">£29 <small>per visit</small></div><ul><li>20-minute video consultation</li><li>Notes in two languages</li><li>UK prescription if appropriate</li></ul></div>
+   <div class="plan hot"><h3>Monthly care</h3><div class="amt">£15 <small>per month</small></div><ul><li>One consultation a month</li><li>Repeat prescriptions handled</li><li>Message your care team</li></ul></div>
+   <div class="plan"><h3>Family</h3><div class="amt">£35 <small>per month</small></div><ul><li>Up to four people</li><li>Visiting parents included</li><li>One shared family record</li></ul></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="page" data-page="doctors" hidden>
+ <div class="band g sec"><div class="wrap">
+  <h2>Meet the kind of doctors you'll see.</h2><p class="sub">Filter by language. Sample profiles for illustration.</p>
+  <div class="chips" id="langs"></div>
+  <div class="docs" id="docs"></div>
+ </div></div>
+ <div class="band g sec" style="background:var(--bg2)"><div class="wrap">
+  <h2>How we choose our doctors.</h2><p class="sub">Only a small share of applicants make it through.</p>
+  <div class="vet">
+   <div><h3>Registration</h3><p>Licence checked with India's National Medical Commission.</p></div>
+   <div><h3>Experience</h3><p>Minimum years in practice and verified references.</p></div>
+   <div><h3>UK training</h3><p>Trained on UK care pathways, referrals and red flags.</p></div>
+   <div><h3>Ongoing audit</h3><p>Consultations reviewed and patient ratings monitored.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="page" data-page="medicines" hidden>
+ <div class="band g sec"><div class="wrap tool">
+  <div><h2>Try the medicine matcher.</h2><p class="sub">Type a brand you know from India. See its UK equivalent and how to get it.</p>
+   <input id="mq" placeholder="Try Dolo 650, Pan 40, Combiflam…" aria-label="Indian medicine brand" autocomplete="off">
+   <div class="chips" id="mc"></div>
+   <p class="note">General information only, not medical advice.</p></div>
+  <div class="mres" id="mr"></div>
+ </div></div>
+ <div class="band g sec" style="background:var(--bg2)"><div class="wrap">
+  <h2>Four ways to get a medicine in the UK.</h2><p class="sub">Rules here are often stricter than in India.</p>
+  <div class="legend">
+   <div><span class="st s1">Shops and pharmacies</span><p>Everyday medicines like paracetamol, sold in supermarkets.</p></div>
+   <div><span class="st s2">Pharmacy only</span><p>Sold by a pharmacist, who may ask a few questions first.</p></div>
+   <div><span class="st s3">Prescription only</span><p>Needs a UK prescription. Our UK prescribers handle this.</p></div>
+   <div><span class="st s4">Not available</span><p>Not licensed here. We'll suggest a safe alternative.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="page" data-page="safety" hidden>
+ <div class="band g sec"><div class="wrap">
+  <p class="quote">Indian doctors <span>advise.</span> UK prescribers <span>decide.</span> UK pharmacies <span>dispense.</span></p>
+  <p class="sub" style="margin-top:24px">UK pharmacies can only accept prescriptions from UK-registered prescribers. So every CareSetu plan is checked and prescribed in the UK, never shortcut.</p>
+ </div></div>
+ <div class="band g sec" style="background:var(--bg2)"><div class="wrap">
+  <h2>Regulated at every step.</h2><p class="sub">Safeguards we'll have in place before we treat a single patient.</p>
+  <div class="regs">
+   <div class="reg"><b>NMC</b><h3>Doctors in India</h3><p>Registration verified with the National Medical Commission.</p></div>
+   <div class="reg"><b>GMC</b><h3>UK prescribers</h3><p>Doctors registered with the General Medical Council, or GPhC pharmacist prescribers.</p></div>
+   <div class="reg"><b>CQC</b><h3>The service</h3><p>Registered with the Care Quality Commission, as UK online clinics must be.</p></div>
+   <div class="reg"><b>GDPR</b><h3>Your data</h3><p>Encrypted, and only shared with your GP or pharmacy when you say so.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="page" data-page="vision" hidden>
+ <div class="band g sec"><div class="wrap story">
+  <div><h2>Why we're building this.</h2>
+   <p>CareSetu started with a simple frustration. Moving from India to the UK, getting a doctor's appointment felt slow and unfamiliar, and the medicines from home had different names, or weren't sold here at all.</p>
+   <p>Millions of people live between these two countries. They deserve care that understands both.</p></div>
+  <div><div class="bigs">1.86m</div><p class="src" style="margin-top:12px">people in England and Wales identified as Indian in the 2021 Census. Source: ONS.</p></div>
+ </div></div>
+ <div class="band g sec" style="background:var(--bg2)"><div class="wrap">
+  <h2>Where we're going.</h2><p class="sub">Our planned roadmap.</p>
+  <div class="road">
+   <div class="ph4 now"><small>Now</small><h3>Waitlist and partners</h3><p>Sign doctor networks in India and a UK pharmacy partner.</p></div>
+   <div class="ph4"><small>Next</small><h3>Regulation</h3><p>CQC registration, clinical governance and insurance.</p></div>
+   <div class="ph4"><small>Pilot</small><h3>London and Leicester</h3><p>Everyday care, diabetes and blood pressure, in three languages.</p></div>
+   <div class="ph4"><small>Scale</small><h3>Across the UK</h3><p>More languages, specialists and family plans.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="page" data-page="join" hidden>
+ <div class="band g join"><div class="wrap">
+  <h2>Be first across the <em>bridge.</em></h2>
+  <p class="sub" style="color:var(--soft);font-size:19px;max-width:44ch;margin-bottom:30px">Join the waitlist and we'll tell you when CareSetu launches in your city.</p>
+  <form class="wl"><input type="email" required placeholder="Your email" aria-label="Email" autocomplete="email"><button class="btn" type="submit">Join waitlist</button></form>
+  <div class="msg" hidden></div>
+ </div></div>
+</section>
+
+</main>
+
+<footer class="g"><div class="wrap"><span>© CareSetu · Concept site with sample content</span><span>Not affiliated with the NHS · Emergency? Call 999</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arrow='<svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+const rooms=[
+ {k:'how',t:'How it works',d:'Four steps from consultation to doorstep.',c:'#12372a',f:'#ffffff',lede:'From a video call in Pune to a parcel in Leicester, in four simple steps.'},
+ {k:'patients',t:'For patients',d:'Care that fits life between two homes.',c:'#f6a723',f:'#1a1200',lede:'For new arrivals, families and anyone who wants to be understood.'},
+ {k:'doctors',t:'Our doctors',d:'Trusted, vetted and multilingual.',c:'#e6efe9',f:'#06100c',lede:'Experienced doctors who speak your language and know your culture.'},
+ {k:'medicines',t:'Medicines',d:'Your Indian brand, found in the UK.',c:'#1fb47e',f:'#03251a',lede:'Brand names differ. We find the UK equivalent, safely.'},
+ {k:'safety',t:'Safety',d:'Regulated at every step.',c:'#2b4fd8',f:'#ffffff',lede:'Every prescription is checked and issued in the UK. No shortcuts.'},
+ {k:'vision',t:'Our vision',d:'Why we started, and where we are going.',c:'#ff6b4a',f:'#2a0d05',lede:'Healthcare for the millions who live between India and the UK.'}
+];
+const R=Object.fromEntries(rooms.map(r=>[r.k,r]));
+const VB={how:[800,500],patients:[500,500],medicines:[500,500],safety:[500,500],vision:[1200,300]};
+function art(k,head){
+ if(k==='doctors')return `<div class="art docart${head?' big':''}"><span style="--x:18%;--y:22%;--s:30%"><svg viewBox="0 0 200 200"><use href="#drB" width="200" height="200"/></svg></span><span style="--x:42%;--y:6%;--s:38%"><svg viewBox="0 0 200 200"><use href="#drA" width="200" height="200"/></svg></span><span style="--x:70%;--y:30%;--s:26%"><svg viewBox="0 0 200 200"><use href="#drC" width="200" height="200"/></svg></span></div>`;
+ const [w,h]=VB[k],pa=k==='vision'?'xMaxYMax meet':k==='how'?'xMaxYMid slice':'xMaxYMin slice';
+ return `<svg class="art" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${pa}" aria-hidden="true"><use href="#a-${k}" width="${w}" height="${h}"/></svg>`;
+}
+
+/* build bento */
+$('bento').innerHTML=rooms.map(r=>`<a class="door d-${r.k}" href="#/${r.k}" data-k="${r.k}" style="--c:${r.c};--f:${r.f}">${art(r.k,false)}<div class="txt"><div><h3>${r.t}</h3><p>${r.d}</p></div><span class="go">${arrow}</span></div></a>`).join('');
+
+/* build inner page headers and next cards */
+rooms.forEach((r,i)=>{
+ const pg=document.querySelector(`[data-page="${r.k}"]`),n=rooms[(i+1)%rooms.length];
+ const head=document.createElement('div');head.className='ph';head.style.cssText=`--c:${r.c};--f:${r.f}`;
+ head.innerHTML=`${art(r.k,true)}<div class="pin g"><div class="wrap" style="width:100%"><a class="back" href="#/"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All of CareSetu</a></div><div class="wrap ptext" style="width:100%;max-width:1320px"><h1>${r.t}</h1><p class="lede">${r.lede}</p></div></div>`;
+ pg.prepend(head);
+ const nx=document.createElement('div');nx.className='g';nx.style.paddingBottom='clamp(56px,7vw,110px)';
+ nx.innerHTML=`<div class="wrap"><a class="next" href="#/${n.k}" style="--c:${n.c};--f:${n.f}"><div><small>Next room</small><b>${n.t}</b></div><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>`;
+ pg.append(nx);
+});
+
+/* router with view transitions */
+const pages=[...document.querySelectorAll('.page')];
+let cur=null;
+function clearNames(){document.querySelectorAll('[style*="view-transition-name"]').forEach(e=>e.style.viewTransitionName='')}
+function render(k){
+ pages.forEach(p=>p.hidden=p.dataset.page!==k);
+ document.querySelectorAll('.top a.l').forEach(a=>a.classList.toggle('cur',a.dataset.n===k));
+ scrollTo(0,0);cur=k;
+}
+function go(){
+ const k=(location.hash.replace(/^#\/?/,'')||'home');const key=pages.some(p=>p.dataset.page===k)?k:'home';
+ if(key===cur)return;
+ const from=cur;
+ const door=key in R?document.querySelector(`.door[data-k="${key}"]`):(from in R&&key==='home'?document.querySelector(`.door[data-k="${from}"]`):null);
+ const head=k=>document.querySelector(`[data-page="${k}"] .ph`);
+ if(!document.startViewTransition||!from||matchMedia('(prefers-reduced-motion: reduce)').matches){render(key);return}
+ clearNames();
+ if(key in R&&from==='home'&&door){door.style.viewTransitionName='door'}
+ else if(from in R&&key==='home'){head(from).style.viewTransitionName='door'}
+ const vt=document.startViewTransition(()=>{
+  clearNames();
+  if(key in R&&from==='home')head(key).style.viewTransitionName='door';
+  else if(from in R&&key==='home'&&door)door.style.viewTransitionName='door';
+  render(key);
+  if(from in R&&key==='home'&&door){const r=door.getBoundingClientRect();scrollTo(0,r.top+scrollY-120)}
+ });
+ vt.finished.finally(clearNames);
+}
+addEventListener('hashchange',go);
+
+/* panels */
+const pns=[...document.querySelectorAll('.pn')];
+const openP=el=>pns.forEach(p=>{p.classList.toggle('on',p===el);p.setAttribute('aria-expanded',p===el)});
+pns.forEach(p=>{p.addEventListener('click',()=>openP(p));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openP(p)}})});
+
+/* doctors */
+const docs=[
+ {s:'drA',n:'Dr A. Kulkarni',r:'General physician · 14 years',l:['Hindi','Marathi','English']},
+ {s:'drB',n:'Dr P. Mehta',r:'Diabetes and endocrinology · 11 years',l:['Gujarati','Hindi','English']},
+ {s:'drC',n:'Dr R. Iyer',r:'Cardiology · 22 years',l:['Tamil','English']},
+ {s:'drB',n:'Dr S. Banerjee',r:"Women's health · 9 years",l:['Bengali','Hindi','English']},
+ {s:'drC',n:'Dr H. Sandhu',r:'General physician · 18 years',l:['Punjabi','Hindi','English']},
+ {s:'drA',n:'Dr V. Reddy',r:'Paediatrics · 12 years',l:['Telugu','English']}
+];
+const langs=['All','Hindi','Gujarati','Punjabi','Tamil','Bengali','Telugu'];
+$('langs').innerHTML=langs.map((l,i)=>`<button class="chip${i?'':' on'}" type="button">${l}</button>`).join('');
+function drawDocs(f){$('docs').innerHTML=docs.filter(d=>f==='All'||d.l.includes(f)).map((d,i)=>`<div class="doc" style="animation-delay:${i*.05}s"><svg viewBox="0 40 200 150" preserveAspectRatio="xMidYMax slice"><use href="#${d.s}" width="200" height="200"/></svg><div><b>${esc(d.n)}</b><small>${esc(d.r)}</small><div class="lg">${d.l.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('')}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;[...$('langs').children].forEach(c=>c.classList.toggle('on',c===b));drawDocs(b.textContent)});
+drawDocs('All');
+
+/* medicines */
+const meds=[
+ ['Dolo 650','Paracetamol 650 mg','Paracetamol 500 mg',1,'650 mg isn’t a standard UK strength; 500 mg tablets are sold everywhere.'],
+ ['Pan 40','Pantoprazole 40 mg','Pantoprazole 40 mg',3,'A 20 mg strength is sold in pharmacies for short-term use.'],
+ ['Telma 40','Telmisartan 40 mg','Telmisartan 40 mg',3,'Blood pressure medicine.'],
+ ['Glycomet 500','Metformin 500 mg','Metformin 500 mg',3,'Diabetes medicine.'],
+ ['Thyronorm 50','Levothyroxine 50 mcg','Levothyroxine 50 mcg',3,'Thyroid medicine. Brand changes should be monitored.'],
+ ['Allegra 120','Fexofenadine 120 mg','Fexofenadine 120 mg',2,'Hay fever tablet.'],
+ ['Combiflam','Ibuprofen 400 mg + paracetamol 325 mg','Ibuprofen 200 mg + paracetamol 500 mg',2,'The UK combination uses different strengths.'],
+ ['Nimulid 100','Nimesulide 100 mg','Not licensed in the UK',4,'A UK prescriber would suggest a licensed alternative.']
+];
+const lab=['','Shops and pharmacies','Pharmacy only','Prescription only','Not available'];
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function showMed(m){
+ if(!m){$('mr').innerHTML='<div class="a"><small>No match yet</small><b>Ask a CareSetu prescriber</b></div>';return}
+ $('mr').innerHTML=`<div class="a fadein"><small>In India</small><b>${esc(m[0])}</b><div class="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div><small>In the UK</small><b>${esc(m[2])}</b></div><div class="z"><div><span>Active ingredient</span>${esc(m[1])}</div><div><span>How to get it</span><div><span class="st s${m[3]}">${lab[m[3]]}</span></div></div><div><span>Good to know</span>${esc(m[4])}</div></div>`;
+}
+$('mc').innerHTML=meds.map(m=>`<button class="chip" type="button">${esc(m[0])}</button>`).join('');
+$('mc').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('mq').value=b.textContent;showMed(meds.find(m=>m[0]===b.textContent))});
+$('mq').addEventListener('input',e=>{const v=norm(e.target.value);showMed(v?meds.find(m=>norm(m[0]).includes(v)||norm(m[1]).includes(v)):meds[2])});
+showMed(meds[2]);
+
+/* waitlist */
+document.querySelectorAll('.wl').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const m=f.nextElementSibling;m.textContent='You’re on the list. (Preview only, so nothing was sent yet.)';m.hidden=false;f.reset()}));
+
+go();
+}
+</script>
+</body>
+</html>
